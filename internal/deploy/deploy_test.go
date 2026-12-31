@@ -233,21 +233,21 @@ func TestGitHubRedirectStripsTokenAndRejectsUntrusted(t *testing.T) {
 			return
 		}
 		switch {
-		case strings.HasSuffix(r.URL.Path, "/commits/main"):
+		case strings.HasSuffix(r.URL.Path, "/commits/master"):
 			_ = json.NewEncoder(w).Encode(map[string]string{"sha": "ccc3333"})
 		case strings.HasSuffix(r.URL.Path, "/workflows/rubybox.yml/runs"):
-			// Return a PR run, a fork run, a failed main run, and an older green run.
+			// Return a PR run, a fork run, a failed master run, and an older green run.
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"workflow_runs": []WorkflowRun{
-					{ID: 101, Path: DefaultWorkflow, HeadBranch: "main", HeadSHA: "aaa1111", Event: "pull_request", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo}},
-					{ID: 102, Path: DefaultWorkflow, HeadBranch: "main", HeadSHA: "bbb2222", Event: "push", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{"attacker/xbox-rubybox"}},
-					{ID: 103, Path: DefaultWorkflow, HeadBranch: "main", HeadSHA: "ccc3333", Event: "push", Status: "completed", Conclusion: "failure", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo}},
-					{ID: 104, Path: DefaultWorkflow, HeadBranch: "main", HeadSHA: "ddd4444", Event: "push", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo}},
+					{ID: 101, Path: DefaultWorkflow, HeadBranch: "master", HeadSHA: "aaa1111", Event: "pull_request", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo}},
+					{ID: 102, Path: DefaultWorkflow, HeadBranch: "master", HeadSHA: "bbb2222", Event: "push", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{"attacker/xbox-rubybox"}},
+					{ID: 103, Path: DefaultWorkflow, HeadBranch: "master", HeadSHA: "ccc3333", Event: "push", Status: "completed", Conclusion: "failure", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo}},
+					{ID: 104, Path: DefaultWorkflow, HeadBranch: "master", HeadSHA: "ddd4444", Event: "push", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo}},
 				},
 			})
 		case strings.HasSuffix(r.URL.Path, "/runs/104"):
 			_ = json.NewEncoder(w).Encode(WorkflowRun{
-				ID: 104, Path: DefaultWorkflow, HeadBranch: "main", HeadSHA: "ddd4444", Event: "push", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo},
+				ID: 104, Path: DefaultWorkflow, HeadBranch: "master", HeadSHA: "ddd4444", Event: "push", Status: "completed", Conclusion: "success", Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo},
 			})
 		case strings.HasSuffix(r.URL.Path, "/runs/104/artifacts"):
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -275,7 +275,7 @@ func TestGitHubRedirectStripsTokenAndRejectsUntrusted(t *testing.T) {
 	}
 	gh.HTTPClient = gh.newHTTPClient()
 
-	// Latest trusted run on main (103) failed -> MUST NOT silently fall back to 104!
+	// Latest trusted run on master (103) failed -> MUST NOT silently fall back to 104!
 	if _, err := gh.ResolveRun(t.Context(), DefaultRepo, DefaultWorkflow, DefaultBranch, 0, time.Second, nil); !errors.Is(err, ErrLatestRunFailed) {
 		t.Fatalf("expected ErrLatestRunFailed instead of silent fallback, got %v", err)
 	}
@@ -799,12 +799,12 @@ func TestWatchSkipsAlreadyDeployedAndStopsCleanly(t *testing.T) {
 	apiSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		apiHits++
 		switch {
-		case strings.HasSuffix(r.URL.Path, "/commits/main"):
+		case strings.HasSuffix(r.URL.Path, "/commits/master"):
 			_ = json.NewEncoder(w).Encode(map[string]string{"sha": "098fa833d99786df333ac5df1e15553337b3fe75"})
 		case strings.HasSuffix(r.URL.Path, "/workflows/rubybox.yml/runs"):
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"workflow_runs": []WorkflowRun{{
-					ID: 49604759855, Path: DefaultWorkflow, HeadBranch: "main", HeadSHA: "098fa833d99786df333ac5df1e15553337b3fe75",
+					ID: 49604759855, Path: DefaultWorkflow, HeadBranch: "master", HeadSHA: "098fa833d99786df333ac5df1e15553337b3fe75",
 					Event: "push", Status: "completed", Conclusion: "success",
 					Repository: ghRepo{DefaultRepo}, HeadRepository: ghRepo{DefaultRepo},
 				}},

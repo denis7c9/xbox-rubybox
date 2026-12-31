@@ -50,7 +50,7 @@ sudo apt install libsecret-tools
 1. Подключается к `https://<IP>:11443` **до отправки пароля** и показывает `SHA-1` (для сверки с **Dev Home → Remote Access**) и `SHA-256`.
 2. После явного подтверждения (`y`) запрашивает логин и скрытый пароль портала и проверяет доступ через `GET /api/app/packagemanager/packages`.
 3. По твоему выбору сохраняет пароль в Linux keyring через `secret-tool` (или не сохраняет вообще — без скрытого fallback в файл).
-4. Проверяет доступ к GitHub Actions (`denis1011101/xbox-rubybox`, `.github/workflows/rubybox.yml`) и статус сопряжения `xbox pair`.
+4. Проверяет доступ к GitHub Actions (`denis7c9/xbox-rubybox`, `.github/workflows/rubybox.yml`) и статус сопряжения `xbox pair`.
 5. Сохраняет несекретную конфигурацию в `~/.config/xbox-rubybox/deploy.json` (`0600`).
 
 ---
@@ -61,7 +61,7 @@ sudo apt install libsecret-tools
 # Предварительная проверка без изменения Xbox, сопряжения и секретов
 xbox deploy --dry-run
 
-# Обновить Xbox из последней успешной сборки main, запустить и проверить модель
+# Обновить Xbox из последней успешной сборки master, запустить и проверить модель
 xbox deploy
 
 # То же + короткий smoke-тест генерации (без выполнения Ruby-ответа)
@@ -75,7 +75,7 @@ xbox deploy \
   --zip ./Xbox-RubyBox-x64.zip \
   --sha256 52736be6dcce2c22125cb8393852612e35df403832ff0f3bd50699ab5fd92341
 
-# Наблюдение за новыми сборками main на переднем плане (остановка: Ctrl+C)
+# Наблюдение за новыми сборками master на переднем плане (остановка: Ctrl+C)
 xbox deploy --watch
 ```
 
@@ -99,7 +99,7 @@ UWP на Xbox требует монотонно растущей 4-компон�
 Рекомендуемая схема для **следующих** релизов:
 
 1. **Единый источник версии**: `Major.Minor.Patch` задаётся в `Package.appxmanifest` (например, `0.3.1.0`, `0.3.2.0`, `0.4.0.0`) и синхронизируется с `lan.Version` в `internal/lan/trust.go`.
-2. **Для промежуточных сборок CI на `main`** (когда несколько коммитов попадают в `main` до минорного релиза):
+2. **Для промежуточных сборок CI на `master`** (когда несколько коммитов попадают в `master` до минорного релиза):
    - Подставлять `Revision = github.run_number` (монотонно растёт, `< 65535`) на шаге `build.ps1` и в `Package.appxmanifest` (`0.3.1.<run_number>`), и после замены константы `lan.Version` на переменную передавать ту же строку в Go-сборку через `-ldflags "-X rubybox/internal/lan.Version=0.3.1.<run_number>"`.
    - Тогда `Package.appxmanifest` и `GET /status` (`xbox status`) всегда совпадают, а `xbox deploy` однозначно отличает новую сборку от старой без конфликта одинаковых номеров версий.
 

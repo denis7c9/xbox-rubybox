@@ -20,16 +20,16 @@ func printDeployUsage(w io.Writer) {
 	fmt.Fprintln(w, `Использование:
   xbox deploy setup <IP> [флаги]    Однократная настройка Xbox Device Portal (сверка сертификата, путь к модели, проверка GitHub)
   xbox deploy --dry-run [флаги]     Показать план обновления без изменения Xbox, сопряжения и секретов
-  xbox deploy [флаги]               Обновить RubyBox из успешной сборки main, запустить и проверить готовность
+  xbox deploy [флаги]               Обновить RubyBox из успешной сборки master, запустить и проверить готовность
   xbox deploy --run <ID>            Установить конкретный проверенный запуск GitHub Actions
   xbox deploy --zip <PATH> --sha256 <HEX>  Установить из скачанного ZIP с проверкой SHA-256 (или --run <ID>)
-  xbox deploy --watch [флаги]       Наблюдать за новыми сборками main на переднем плане до Ctrl+C
+  xbox deploy --watch [флаги]       Наблюдать за новыми сборками master на переднем плане до Ctrl+C
 
 Флаги setup:
   --portal-port <PORT>   Порт Xbox Device Portal (по умолчанию 11443)
   --model <PATH>         Путь к локальному GGUF (запоминается абсолютно)
   --sources <PATH>       Путь к sources.json для проверки официального model.gguf
-  --repo <OWNER/REPO>    Репозиторий GitHub (по умолчанию denis1011101/xbox-rubybox)
+  --repo <OWNER/REPO>    Репозиторий GitHub (по умолчанию denis7c9/xbox-rubybox)
   --reverify-cert        Подтвердить новый сертификат Xbox Device Portal после его смены
   --store-password       Сохранить пароль WDP в системном keyring Linux (secret-tool)
   --no-store-password    Не предлагать сохранение пароля в keyring
@@ -43,8 +43,8 @@ func printDeployUsage(w io.Writer) {
   --model <PATH>         Явный путь к локальному GGUF
   --smoke                После готовности выполнить короткий тест генерации (без запуска ответа)
   --force                Не откладывать установку при обнаружении стороннего приложения на Xbox
-  --wait-timeout <DUR>   Сколько ждать незавершённую сборку main (по умолчанию 30m)
-  --watch                Наблюдать за main в foreground до Ctrl+C
+  --wait-timeout <DUR>   Сколько ждать незавершённую сборку master (по умолчанию 30m)
+  --watch                Наблюдать за master в foreground до Ctrl+C
   --interval <DUR>       Базовый интервал опроса для --watch (по умолчанию 60s)
   --deploy-config <PATH> Путь к deploy.json (или XBOX_RUBYBOX_DEPLOY_CONFIG)`)
 }

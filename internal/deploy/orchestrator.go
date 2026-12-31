@@ -727,7 +727,7 @@ func ensureModelReady(ctx context.Context, cfg *Config, opts DeployOptions, auth
 	}
 }
 
-// Watch runs foreground polling on main until ctx is canceled (Ctrl+C).
+// Watch runs foreground polling on master until ctx is canceled (Ctrl+C).
 // It skips already-deployed artifacts, backs off on transient console errors,
 // and prints manual blockers once without spamming or sending unapproved pair requests.
 func Watch(ctx context.Context, cfg *Config, opts DeployOptions, deps *Dependencies) error {
@@ -825,7 +825,7 @@ func Watch(ctx context.Context, cfg *Config, opts DeployOptions, deps *Dependenc
 			continue
 		}
 
-		deps.logf("[Watch] Обнаружена новая сборка main: run #%d (%s), artifact #%d", run.ID, shortSHA(run.HeadSHA), art.ID)
+		deps.logf("[Watch] Обнаружена новая сборка master: run #%d (%s), artifact #%d", run.ID, shortSHA(run.HeadSHA), art.ID)
 		runOpts := opts
 		runOpts.RunID = run.ID
 		_, derr := RunOnce(ctx, cfg, runOpts, deps)

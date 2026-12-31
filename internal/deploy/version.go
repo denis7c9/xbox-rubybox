@@ -1,7 +1,7 @@
 // Package deploy automates building/fetching verified RubyBox GitHub Actions
 // artifacts, installing/updating them over Xbox Device Portal with strict TLS
 // certificate pinning, launching RubyBox, verifying pairing/models, and
-// watching main for new builds.
+// watching master for new builds.
 package deploy
 
 import (

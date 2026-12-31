@@ -27,7 +27,7 @@ const (
 
 var (
 	ErrGitHubAuthRequired = errors.New("GitHub не авторизован; выполните: gh auth login --hostname github.com --web")
-	ErrLatestRunFailed    = errors.New("последний запуск workflow на main завершился с ошибкой; используйте --run ID для явного выбора старой сборки")
+	ErrLatestRunFailed    = errors.New("последний запуск workflow на master завершился с ошибкой; используйте --run ID для явного выбора старой сборки")
 	ErrArtifactExpired    = errors.New("артефакт GitHub Actions устарел (expired); перезапустите workflow")
 	ErrDigestMismatch     = errors.New("контрольная сумма SHA-256 скачанного ZIP не совпадает с метаданными")
 )
@@ -255,7 +255,7 @@ func (c *GitHubClient) branchHead(ctx context.Context, repo, branch string) (str
 
 // ResolveRun selects either an explicit runID or the newest trusted run on branch.
 // If the selected run is still queued/in_progress, it waits up to waitTimeout.
-// If the newest run on main failed, it returns ErrLatestRunFailed instead of
+// If the newest run on master failed, it returns ErrLatestRunFailed instead of
 // silently falling back to an older successful run.
 func (c *GitHubClient) ResolveRun(ctx context.Context, repo, workflow, branch string, runID int64, waitTimeout time.Duration, onWait func(WorkflowRun)) (WorkflowRun, error) {
 	var run WorkflowRun

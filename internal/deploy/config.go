@@ -14,9 +14,9 @@ import (
 
 const (
 	DefaultPortalPort   = "11443"
-	DefaultRepo         = "denis1011101/xbox-rubybox"
+	DefaultRepo         = "denis7c9/xbox-rubybox"
 	DefaultWorkflow     = ".github/workflows/rubybox.yml"
-	DefaultBranch       = "main"
+	DefaultBranch       = "master"
 	DefaultArtifactName = "Xbox-RubyBox-x64"
 	PackageName         = "XboxRubyBox"
 	PackagePublisher    = "CN=XboxRubyBox"
